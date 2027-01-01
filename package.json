@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "description": "Entrenador sin conexión para el examen de drones A1/A3 (AESA)",
   "author": "Dabelu",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "scripts": {
