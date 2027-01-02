@@ -1,7 +1,7 @@
 {
   "name": "entrenador-a1a3-desktop",
   "productName": "Entrenador A1-A3",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Entrenador sin conexión para el examen de drones A1/A3 (AESA)",
   "author": "Dabelu",
   "license": "UNLICENSED",
@@ -10,19 +10,59 @@
   "scripts": {
     "app": "node scripts/copia-app.mjs",
     "start": "npm run app && electron .",
-    "dist": "npm run app && electron-builder --win portable --linux AppImage --x64"
+    "dist": "npm run app && electron-builder --win portable --linux AppImage --x64",
+    "dist:mac": "npm run app && electron-builder --mac dmg --universal"
   },
   "build": {
     "appId": "com.dabelu.entrenadora1a3",
     "productName": "Entrenador A1-A3",
-    "directories": { "output": "../dist-desktop", "buildResources": "build" },
-    "files": ["main.js", "app/**", "build/icon.png"],
-    "electronLanguages": ["es", "en-US"],
+    "directories": {
+      "output": "../dist-desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "app/**",
+      "build/icon.png"
+    ],
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ],
     "afterPack": "scripts/after-pack.cjs",
-    "win": { "target": "portable", "icon": "build/icon.ico", "signAndEditExecutable": false },
-    "portable": { "artifactName": "EntrenadorA1A3-${version}-portable.exe" },
-    "linux": { "target": "AppImage", "icon": "build/icon.png", "category": "Education", "synopsis": "Entrenador para el examen de drones A1/A3" },
-    "appImage": { "artifactName": "EntrenadorA1A3-${version}-x86_64.AppImage" },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "EntrenadorA1A3-${version}-portable.exe"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon-mac.png",
+      "category": "public.app-category.education",
+      "electronLanguages": [
+        "es",
+        "en"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "Entrenador A1-A3",
+      "artifactName": "EntrenadorA1A3-Mac.dmg"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Education",
+      "synopsis": "Entrenador para el examen de drones A1/A3"
+    },
+    "appImage": {
+      "artifactName": "EntrenadorA1A3-${version}-x86_64.AppImage"
+    },
     "publish": null
   },
   "devDependencies": {
